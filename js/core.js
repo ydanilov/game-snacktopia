@@ -232,7 +232,7 @@ function hissM(sn) { hiss(sn ? .12 : .04, sn ? 1900 : 7000, .8, sn ? .12 : .05);
 
 // ---------- input: keyboard, mouse, controller, touch ----------
 export const I = { mx: 0, my: 0, cx: 0, cy: 0, down: {}, hit: {}, dev: 'key', block: false, raw: false, ptr: null };
-const KEY = { Space: 'jump', KeyJ: 'bonk', KeyF: 'throw', KeyK: 'throw', ShiftLeft: 'roll', ShiftRight: 'roll', KeyQ: 'fries', KeyC: 'mash', KeyV: 'jacket', KeyE: 'use', Enter: 'use', KeyB: 'build', KeyR: 'turn', KeyM: 'map', Escape: 'pause', KeyP: 'pause', KeyX: 'camR', KeyZ: 'camL', KeyT: 'pet', KeyG: 'swap', Digit1: 't0', Digit2: 't1', Digit3: 't2', Digit4: 't3', Digit5: 't4' };
+const KEY = { Space: 'jump', KeyJ: 'bonk', KeyF: 'throw', KeyK: 'throw', ShiftLeft: 'roll', ShiftRight: 'roll', KeyQ: 'fries', KeyC: 'mash', KeyV: 'jacket', KeyE: 'use', Enter: 'use', KeyB: 'build', KeyR: 'turn', KeyM: 'map', Escape: 'pause', KeyP: 'pause', KeyX: 'camR', KeyZ: 'camL', KeyT: 'pet', KeyG: 'swap', KeyN: 'dance', Digit1: 't0', Digit2: 't1', Digit3: 't2', Digit4: 't3', Digit5: 't4' };
 const press = (b, v) => { if (v && !I.down[b]) I.hit[b] = true; I.down[b] = v; }; export const held = {};
 addEventListener('keydown', e => { if (e.repeat) { if (/Arrow|Space/.test(e.code)) e.preventDefault(); return; } I.dev = 'key'; held[e.code] = true; const k = KEY[e.code]; if (k) press(k, true); if (/Arrow|Space|Tab/.test(e.code)) e.preventDefault(); audioOn(); });
 addEventListener('keyup', e => { held[e.code] = false; const k = KEY[e.code]; if (k) press(k, false); });
