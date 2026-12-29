@@ -1,0 +1,4 @@
+node_modules/
+*.fbx
+*.zip
+.DS_Store
